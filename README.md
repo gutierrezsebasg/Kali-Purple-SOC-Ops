@@ -30,7 +30,7 @@ Este repositorio es la continuación operativa de [![Linux-SOC-Labs](https://img
 ## Módulo 1: Despliegue, Auditoría y Verificación del Entorno [Completado]
 
 <details open>
-<summary><b>Objetivo: Dejé mi estación L1 operativa - audité 4 herramientas y validé captura en vivo</b></summary>
+<summary><b>Objetivo: Dejé mi estación L1 operativa - audité 3 herramientas y validé captura en vivo</b></summary>
 
 ### Descripción General
 Auditoría de la suite defensiva nativa de **Kali Purple**. Resolución de dependencias faltantes y validación de captura en vivo para habilitar operaciones SOC L1.
@@ -43,11 +43,7 @@ which tshark tcpdump ufw
 # 2. Actualización e instalación fase Protect
 sudo apt update && sudo apt install ufw -y
 
-# 3. Despliegue forense fase Respond (repo oficial)
-git clone [https://github.com/volatilityfoundation/volatility3.git](https://github.com/volatilityfoundation/volatility3.git)
-cd volatility3 && python3 vol.py --help
-
-# 4. Validación de captura en vivo
+# 3. Validación de captura en vivo
 sudo tshark -i any -c 10
 ```
 
@@ -56,7 +52,6 @@ sudo tshark -i any -c 10
 | :--- | :---: | :---: | :--- |
 | **Tshark** | Detect | ![Verificado](https://img.shields.io/badge/Verificado-c5a3ff) | Inspección y filtrado de tráfico `.pcap` |
 | **Tcpdump** | Detect | ![Verificado](https://img.shields.io/badge/Verificado-c5a3ff) | Captura rápida en interfaces |
-| **Volatility 3** | Respond | ![Clonado](https://img.shields.io/badge/Clonado-c5a3ff) | Análisis forense de memoria RAM |
 | **UFW** | Protect | ![Instalado](https://img.shields.io/badge/Instalado-c5a3ff) | Contención por reglas de firewall |
 
 ### Evidencia de Análisis
@@ -67,7 +62,7 @@ sudo tshark -i any -c 10
 > **Validación:** Captura de 10 paquetes con `tshark -i any -c 10`. Timestamp correcto, IP origen `10.0.2.15`, resolución DNS hacia `8.8.8.8` y tráfico TCP `443`. Estación L1 operativa.
 
 ### Resultado
-**Estación Kali Purple L1 operativa.** Binarios de Detect y Protect verificados. Herramienta de Respond aprovisionada manualmente por conflicto de firmas GPG en repos por defecto. Lista para Módulo 2.
+**Estación Kali Purple L1 operativa.** Binarios de Detect (`tshark`, `tcpdump`) y Protect (`ufw`) verificados y captura en vivo validada. Lista para Módulo 2.
 
 </details>
 
