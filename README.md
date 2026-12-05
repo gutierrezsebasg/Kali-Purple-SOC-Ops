@@ -533,10 +533,10 @@ if __name__ == "__main__":
 
 ### Evidencia de Análisis
 <p align="center">
-  <img src="./img/evidencia.iptables.jpg" width="85%" alt="Evidencia contención iptables + containment.py" />
+  <img src="./img/evidencia.iptables.jpg" width="85%" alt="Evidencia inicial v1 de contención iptables y containment.py" />
 </p>
 
-> **Validación:** Regla aplicada y verificada con `--line-numbers`, registro escrito en `incident_response.log` con timestamp y limpieza posterior con `-D INPUT 1`. Al detectar que correr el script dos veces duplicaba reglas, se incorporó la comprobación previa con `iptables -C` y se reemplazó `os.system` por `subprocess.run` con validación de IP.
+> **Validación (ejecución v1 -> refactor v2):** La captura documenta la prueba inicial (v1), donde la ejecución sin argumento con `iptables -A` generó una regla duplicada (reglas `1` y `2` visibles en `--line-numbers`). A partir de ese hallazgo en laboratorio, se refactorizó `containment.py` a la versión v2 mostrada arriba (`subprocess.run`, validación estricta con `ipaddress`, inserción prioritaria `-I INPUT 1` y control anti-duplicados con `-C`).
 
 ### 3. Veredicto del Analista
 
