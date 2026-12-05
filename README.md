@@ -589,7 +589,7 @@ Ingesta de `incident_response.log` mediante `<localfile>` (`<log_format>syslog</
 <group name="soc_custom_rules,">
   <rule id="100100" level="10">
     <match>SUCCESS: IP</match>
-    <regex>SUCCESS: IP \d+\.\d+\.\d+\.\d+ bloqueada</regex>
+    <regex type="pcre2">SUCCESS: IP \d+\.\d+\.\d+\.\d+ bloqueada</regex>
     <description>ALERTA SOC L1: Contencion automatizada ejecutada en firewall - INC-2026-1023-01</description>
   </rule>
 </group>
@@ -616,10 +616,10 @@ sudo systemctl restart wazuh-manager
 
 ### Evidencia de Análisis
 <p align="center">
-  <img src="./img/regla.custom.evidencia.jpg" width="85%" alt="Evidencia reglas custom Suricata y Wazuh" />
+  <img src="./img/regla.custom.evidencia.jpg" width="85%" alt="Evidencia inicial de reglas custom Suricata y Wazuh" />
 </p>
 
-> **Validación:** Verificación de sintaxis de `custom_rules.rules` (`suricata -T`) y regla XML `wazuh_custom_rules.xml` (`id:100100`). Se ajustó la regla de Wazuh para evaluar el log en texto plano directamente mediante `<match>` y `<regex>` (evitando dependencias incorrectas de JSON o reglas FIM).
+> **Validación (borrador v1 -> ajuste técnico v2):** La captura muestra el contenido inicial de `custom_rules.rules` (firma `sid:1000001` intacta) y la primera versión de `wazuh_custom_rules.xml` (`id:100100`). Al auditar la regla de Wazuh se detectó que `<if_sid>550</if_sid>` corresponde a integridad de archivos (FIM/Syscheck) y no a logs de texto plano, por lo que se corrigió a la versión v2 mostrada arriba usando `<match>` y `<regex type="pcre2">` para generalizar la detección de cualquier IP bloqueada.
 
 ### Resultado
 **Ingeniería de detección custom completada.** Lógica defensiva propia en capa de red (Suricata) y en SIEM (Wazuh) vinculada al flujo de `INC-2026-1023-01`.
